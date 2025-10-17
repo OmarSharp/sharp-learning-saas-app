@@ -4,41 +4,31 @@ import CompanionCard from "@/components/CompanionCard";
 import CompanionList from "@/components/CompanionList";
 import Cta from "@/components/Cta";
 import {recentSessions} from "@/constants";
+import {getAllCourses, getRecentSessions} from "@/lib/actions/course.actions";
+import {getSubjectColor} from "@/lib/utils";
 
-const Page = () => {
+const Page = async () => {
+    const courses = await getAllCourses({limit:5});
+    const recentSessionCourses = await getRecentSessions({limit: 10});
+
   return (
     <main>
         <h1 className="textt-2xl underline">Sharp-Learning-Saas-App</h1>
         <section className="home-section">
-            <CompanionCard
-            id ="123"
-            name="Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur"
-            topic="Neque porro quisquam est qui dolor"
-            subject="Science"
-            duration={25}
-            color="#ffde7e"
-            />
-            <CompanionCard
-                id ="456"
-                name="Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur"
-                topic="Neque porro quisquam est qui dolor"
-                subject="Science"
-                duration={25}
-                color="#efde7e"
-            />
-            <CompanionCard
-                id ="789 "
-                name="Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur"
-                topic="Neque porro quisquam est qui dolor"
-                subject="Science"
-                duration={25}
-                color="#cfde7e"
-            />
+            {courses.map((course)=>(
+                <CompanionCard
+                  key={course.id}
+                  {...course}
+                    color={getSubjectColor(course.subject)}
+                />
+            ))}
+
+
         </section>
         <section className="home-section">
             <CompanionList
                 title="Recently Completed Lessons"
-                courses={recentSessions}
+                courses={recentSessionCourses}
                 classNames="w-2/3 max-lg:w-full"
             />
             <Cta />

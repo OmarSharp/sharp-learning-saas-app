@@ -25,11 +25,12 @@ const formSchema = z.object({
     topic: z.string().min(1, { message: "Course topic is required"}),
     voice: z.string().min(1, { message: "Course voice is required"}),
     style: z.string().min(1, { message: "Course style is required"}),
-    duration: z.number().min(1, { message: "Course duration is required"}),
+    duration: z.coerce.number().min(1, { message: 'Duration is required.'}),
 })
 
 const AddCourseForm = () => {
     // 1. Define your form.
+
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -38,9 +39,10 @@ const AddCourseForm = () => {
             topic: '',
             voice: '',
             style: '',
-            duration: 10,
+            duration: 15,
         },
     })
+
 
     // 2. Define a submit handler.
     const onSubmit = async (values: z.infer<typeof formSchema>)=> {
@@ -53,6 +55,7 @@ const AddCourseForm = () => {
             redirect('/');
         }
     }
+
 
     return (
         <div>
