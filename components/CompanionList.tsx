@@ -20,7 +20,7 @@ interface CourseListProps{
 const CompanionList = ({title, courses, classNames}: CourseListProps) => {
     return (
         <article className={cn('companion-list', classNames)}>
-            <h2 className="font-bold text-3xl">Recent Lessons</h2>
+            <h2 className="font-bold text-3xl">{title}</h2>
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -30,8 +30,8 @@ const CompanionList = ({title, courses, classNames}: CourseListProps) => {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {courses?.map(({id, subject, name, topic, duration})=>
-                        <TableRow key={id}>
+                    {courses?.map(({id, subject, name, topic, duration}, index)=>
+                        <TableRow key={`${id}-${index}`}>
                         <TableCell >
                             <Link href={`/companins/${id}`}>
                                 <div className="mb-2 flex items-center gap-2">

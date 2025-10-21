@@ -87,7 +87,7 @@
 
 body {
     font-family: var(--font-bricolage);
-    color: snow;
+    /*color: snow;*/
 }
 
 .dark {
